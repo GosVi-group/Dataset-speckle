@@ -45,7 +45,7 @@ dataset_rui/
 │   ├── train/
 │   ├── val/
 │   └── test/
-└── Generalization_experiment_test/
+└── Generalization_test/
     ├── disk/
     │   ├── 0/
     │   └── 1/
@@ -60,11 +60,11 @@ dataset_rui/
 
 ## 跨几何形状泛化测试
 
-`Generalization_experiment_test/` 单独存放圆盘和叶片数据。每种试件下的 `0/` 和 `1/` 分别对应两个视图，每个视图包含 5 张图片。共计 **4 组、20 张图片**，按下表可组成 **16 对**退化图与参考图。这 20 张图片单独统计，不计入平板完整集或子集。
+`Generalization_test/` 单独存放圆盘和叶片数据。每种试件下的 `0/` 和 `1/` 分别对应两个视图，每个视图包含 5 张图片。共计 **4 组、20 张图片**，按下表可组成 **16 对**退化图与参考图。这 20 张图片单独统计，不计入平板完整集或子集。
 
 ### 文件命名与原始编号对照
 
-视图目录使用一位数字命名，例如 `Generalization_experiment_test/disk/0/`。每个视图目录均包含 `gt.bmp`、`g1.bmp`、`g2.bmp`、`g3.bmp`、`g4.bmp`。用同一目录中的 `gt.bmp` 作为四张退化图的参考。下表列出重命名前的采集序号，原文件名格式为 `Scimgs_序号_视图.bmp`。
+视图目录使用一位数字命名，例如 `Generalization_test/disk/0/`。每个视图目录均包含 `gt.bmp`、`g1.bmp`、`g2.bmp`、`g3.bmp`、`g4.bmp`。用同一目录中的 `gt.bmp` 作为四张退化图的参考。下表列出重命名前的采集序号，原文件名格式为 `Scimgs_序号_视图.bmp`。
 
 | 试件 | 视图 | 相对目录 | GT | G1 | G2 | G3 | G4 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -114,7 +114,7 @@ from pathlib import Path
 from PIL import Image
 
 def iter_generalization(root):
-    base = Path(root) / "Generalization_experiment_test"
+    base = Path(root) / "Generalization_test"
     for shape in ("disk", "blade"):
         for view in (0, 1):
             folder = base / shape / str(view)
